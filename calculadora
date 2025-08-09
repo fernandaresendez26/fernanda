@@ -1,0 +1,129 @@
+import tkinter as tk
+from tkinter import messagebox
+import math
+
+# Función para calcular la raíz cuadrada
+def raiz_cuadrada():
+    try:
+        num = float(entry.get())
+        resultado = math.sqrt(num)
+        label_resultado.config(text=f"Raíz cuadrada de {num}: {resultado}")
+    except ValueError:
+        messagebox.showerror("Error", "Por favor, ingresa un número")
+
+# Función para calcular la distancia entre dos puntos
+def distancia_puntos():
+    try:
+        x1 = float(entry_x1.get())
+        y1 = float(entry_y1.get())
+        x2 = float(entry_x2.get())
+        y2 = float(entry_y2.get())
+        distancia = math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
+        label_resultado.config(text=f"Distancia entre ({x1}, {y1}) y ({x2}, {y2}): {distancia}")
+    except ValueError:
+        messagebox.showerror("Error", "Por favor, ingresa números válidos")
+
+# Función para calcular la suma
+def suma():
+    try:
+        num1 = float(entry_num1.get())
+        num2 = float(entry_num2.get())
+        resultado = num1 + num2
+        label_resultado.config(text=f"Resultado: {resultado}")
+    except ValueError:
+        messagebox.showerror("Error", "Por favor, ingresa números válidos")
+
+# Función para calcular la resta
+def resta():
+    try:
+        num1 = float(entry_num1.get())
+        num2 = float(entry_num2.get())
+        resultado = num1 - num2
+        label_resultado.config(text=f"Resultado: {resultado}")
+    except ValueError:
+        messagebox.showerror("Error", "Por favor, ingresa números válidos")
+
+# Función para calcular la multiplicación
+def multiplicacion():
+    try:
+        num1 = float(entry_num1.get())
+        num2 = float(entry_num2.get())
+        resultado = num1 * num2
+        label_resultado.config(text=f"Resultado: {resultado}")
+    except ValueError:
+        messagebox.showerror("Error", "Por favor, ingresa números válidos")
+
+# Función para calcular la división
+def division():
+    try:
+        num1 = float(entry_num1.get())
+        num2 = float(entry_num2.get())
+        if num2 != 0:
+            resultado = num1 / num2
+            label_resultado.config(text=f"Resultado: {resultado}")
+        else:
+            messagebox.showerror("Error", "No se puede dividir por cero")
+    except ValueError:
+        messagebox.showerror("Error", "Por favor, ingresa números válidos")
+
+# Crear la ventana
+ventana = tk.Tk()
+ventana.title("Calculadora")
+ventana.config(bg="#FFC0CB")  # Color rosa
+
+# Crear los labels y entry
+label_num1 = tk.Label(ventana, text="Número 1:", bg="#FFC0CB", fg="#FFFFFF")
+label_num1.grid(row=0, column=0, padx=10, pady=10)
+entry_num1 = tk.Entry(ventana, width=20)
+entry_num1.grid(row=0, column=1, padx=10, pady=10)
+
+label_num2 = tk.Label(ventana, text="Número 2:", bg="#FFC0CB", fg="#FFFFFF")
+label_num2.grid(row=1, column=0, padx=10, pady=10)
+entry_num2 = tk.Entry(ventana, width=20)
+entry_num2.grid(row=1, column=1, padx=10, pady=10)
+
+label_x1 = tk.Label(ventana, text="X1:", bg="#FFC0CB", fg="#FFFFFF")
+label_x1.grid(row=2, column=0, padx=10, pady=10)
+entry_x1 = tk.Entry(ventana, width=20)
+entry_x1.grid(row=2, column=1, padx=10, pady=10)
+
+label_y1 = tk.Label(ventana, text="Y1:", bg="#FFC0CB", fg="#FFFFFF")
+label_y1.grid(row=3, column=0, padx=10, pady=10)
+entry_y1 = tk.Entry(ventana, width=20)
+entry_y1.grid(row=3, column=1, padx=10, pady=10)
+
+label_x2 = tk.Label(ventana, text="X2:", bg="#FFC0CB", fg="#FFFFFF")
+label_x2.grid(row=4, column=0, padx=10, pady=10)
+entry_x2 = tk.Entry(ventana, width=20)
+entry_x2.grid(row=4, column=1, padx=10, pady=10)
+
+label_y2 = tk.Label(ventana, text="Y2:", bg="#FFC0CB", fg="#FFFFFF")
+label_y2.grid(row=5, column=0, padx=10, pady=10)
+entry_y2 = tk.Entry(ventana, width=20)
+entry_y2.grid(row=5, column=1, padx=10, pady=10)
+
+# Crear los botones
+boton_raiz_cuadrada = tk.Button(ventana, text="Raíz cuadrada", command=raiz_cuadrada, bg="#FF69B4", fg="#FFFFFF")
+boton_raiz_cuadrada.grid(row=6, column=0, padx=10, pady=10)
+
+boton_suma = tk.Button(ventana, text="Suma", command=suma, bg="#FF69B4", fg="#FFFFFF")
+boton_suma.grid(row=6, column=1, padx=10, pady=10)
+
+boton_resta = tk.Button(ventana, text="Resta", command=resta, bg="#FF69B4", fg="#FFFFFF")
+boton_resta.grid(row=7, column=0, padx=10, pady=10)
+
+boton_multiplicacion = tk.Button(ventana, text="Multiplicación", command=multiplicacion, bg="#FF69B4", fg="#FFFFFF")
+boton_multiplicacion.grid(row=7, column=1, padx=10, pady=10)
+
+boton_division = tk.Button(ventana, text="División", command=division, bg="#FF69B4", fg="#FFFFFF")
+boton_division.grid(row=8, column=0, padx=10, pady=10)
+
+boton_distancia = tk.Button(ventana, text="Distancia", command=distancia_puntos, bg="#FF69B4", fg="#FFFFFF")
+boton_distancia.grid(row=8, column=1, padx=10, pady=10)
+
+# Crear el label de resultado
+label_resultado = tk.Label(ventana, text="", bg="#FFC0CB", fg="#FFFFFF")
+label_resultado.grid(row=9, column=0, columnspan=2, padx=10, pady=10)
+
+# Mostrar la ventana
+ventana.mainloop()
